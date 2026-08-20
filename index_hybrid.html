@@ -537,7 +537,7 @@
         // ═════════════════════════════════════════════════════════════════
         
         const allFacilities = [
-            // USA EXISTING (18)
+            // USA EXISTING (24)
             { name: 'Council Bluffs, Iowa', region: 'Midwest', country: 'USA', state: 'Iowa', coords: [-95.7745, 41.1537], operator: 'Google', power_2024: 3400, water_2024: 1.2, capacity_mw: 500, status: 'existing' },
             { name: 'Moncks Corner, South Carolina', region: 'Southeast', country: 'USA', state: 'SC', coords: [-79.9928, 33.2469], operator: 'Google', power_2024: 4200, water_2024: 1.8, capacity_mw: 650, status: 'existing' },
             { name: 'The Dalles, Oregon', region: 'Pacific NW', country: 'USA', state: 'Oregon', coords: [-121.2193, 45.5724], operator: 'Google', power_2024: 3800, water_2024: 0.8, capacity_mw: 600, status: 'existing' },
@@ -556,6 +556,12 @@
             { name: 'Atlanta, Georgia (Google)', region: 'Southeast', country: 'USA', state: 'Georgia', coords: [-84.3880, 33.7490], operator: 'Google', power_2024: 2500, water_2024: 1.0, capacity_mw: 550, status: 'existing' },
             { name: 'Raleigh, North Carolina (Google)', region: 'Southeast', country: 'USA', state: 'North Carolina', coords: [-78.6382, 35.7796], operator: 'Google', power_2024: 1800, water_2024: 0.7, capacity_mw: 400, status: 'existing' },
             { name: 'Jacksonville, Florida (AWS)', region: 'Southeast', country: 'USA', state: 'Florida', coords: [-81.6557, 30.3322], operator: 'AWS', power_2024: 1600, water_2024: 0.9, capacity_mw: 350, status: 'existing' },
+            { name: 'Abilene, Texas (Stargate - Oracle/OpenAI)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-99.8227, 32.4487], operator: 'Oracle/OpenAI', power_2024: 1200, water_2024: 0.5, capacity_mw: 1200, status: 'existing' },
+            { name: 'Milam County, Texas (Stargate - SoftBank/OpenAI)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-96.9456, 30.7975], operator: 'SoftBank/OpenAI', power_2024: 2800, water_2024: 1.2, capacity_mw: 1200, status: 'existing' },
+            { name: 'Saline, Michigan (Stargate - Oracle/OpenAI)', region: 'Midwest', country: 'USA', state: 'Michigan', coords: [-83.4872, 42.1589], operator: 'Oracle/OpenAI', power_2024: 2500, water_2024: 0.8, capacity_mw: 1000, status: 'existing' },
+            { name: 'Mount Pleasant, Wisconsin (Fairwater - Microsoft)', region: 'Midwest', country: 'USA', state: 'Wisconsin', coords: [-87.8903, 42.7329], operator: 'Microsoft', power_2024: 1850, water_2024: 0.6, capacity_mw: 400, status: 'existing' },
+            { name: 'Lordstown, Ohio (Stargate - SoftBank/OpenAI)', region: 'Midwest', country: 'USA', state: 'Ohio', coords: [-80.9541, 41.3473], operator: 'SoftBank/OpenAI', power_2024: 2200, water_2024: 0.9, capacity_mw: 1500, status: 'existing' },
+            { name: 'New Albany, Ohio (AWS)', region: 'Midwest', country: 'USA', state: 'Ohio', coords: [-83.0156, 40.0331], operator: 'AWS', power_2024: 1950, water_2024: 0.8, capacity_mw: 900, status: 'existing' },
             
             // USA PREDICTED (8)
             { name: 'New York (Predicted)', region: 'Northeast', country: 'USA', state: 'New York', coords: [-73.9352, 40.7306], operator: 'Google', power_2024: 0, capacity_mw: 900, status: 'predicted', predicted_year: 2028, predicted_power: 4800 },
@@ -632,6 +638,9 @@
                 if (!activeOperators.has(f.operator)) return false;
                 if (!showPredictions && f.status === 'predicted') return false;
                 if (f.status === 'predicted' && year < f.predicted_year) return false;
+                // Filter by view mode: USA vs Global
+                if (viewMode === 'usa' && f.country !== 'USA') return false;
+                if (viewMode === 'global' && f.country === 'USA') return false;
                 return true;
             });
             
