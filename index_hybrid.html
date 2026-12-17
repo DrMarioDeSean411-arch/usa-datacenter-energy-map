@@ -440,6 +440,7 @@
                     <button class="filter-btn aws active" data-operator="AWS">AWS</button>
                     <button class="filter-btn azure active" data-operator="Azure">Azure</button>
                     <button class="filter-btn alibaba active" data-operator="Alibaba">Alibaba</button>
+                    <button class="filter-btn alibaba active" data-operator="Other">Meta / xAI / Oracle / Other</button>
                 </div>
             </div>
         </div>
@@ -453,7 +454,7 @@
                 </div>
                 
                 <div class="sidebar-section">
-                    <div class="view-mode-label" id="viewModeLabel">🌍 GLOBAL VIEW — 45+ Countries</div>
+                    <div class="view-mode-label" id="viewModeLabel">🌍 GLOBAL VIEW (non-USA)</div>
                 </div>
                 
                 <div class="sidebar-section">
@@ -525,6 +526,10 @@
                             <div class="legend-color" style="background: rgba(0,255,136,0.3); border: 1px solid #00ff88;"></div>
                             <span>Cluster/Region Zone</span>
                         </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: transparent; border: 2px solid #ffd400;"></div>
+                            <span>Under construction (yellow outline)</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -538,6 +543,14 @@
         
         const allFacilities = [
             // USA EXISTING (24)
+            // Added Dec 2026, sourced; no estimated power/water values
+            { name: 'Memphis, Tennessee (Colossus 1)', region: 'Southeast', country: 'USA', state: 'Tennessee', coords: [-90.156, 35.06], operator: 'xAI', power_2024: null, water_2024: null, capacity_mw: null, status: 'existing', operational_year: 2024, coords_note: 'approximate', note: 'Operational July 2024. No sourced 2024 energy or water figure.', source: 'https://en.wikipedia.org/wiki/Colossus_(supercomputer)' },
+            { name: 'New Carlisle, Indiana (Project Rainier)', region: 'Midwest', country: 'USA', state: 'Indiana', coords: [-86.51, 41.7], operator: 'AWS', power_2024: null, water_2024: null, capacity_mw: null, status: 'existing', operational_year: 2025, coords_note: 'approximate', note: 'First phase live October 2025. Marker at town location.', source: 'https://datacenter.news/story/aws-s-11bn-indiana-data-centre-powers-anthropic-s-ai-growth' },
+            { name: 'Memphis, Tennessee (Colossus 2)', region: 'Southeast', country: 'USA', state: 'Tennessee', coords: [-90.035, 35.0], operator: 'xAI', power_2024: null, water_2024: null, capacity_mw: null, status: 'existing', operational_year: 2026, coords_note: 'approximate', note: 'Operational January 17, 2026, per Musk. Published MW figures differ by measurement basis.', source: 'https://argosatlas.com/en/blog/xai-colossus-2/' },
+            { name: 'Richland Parish, Louisiana (Hyperion)', region: 'Southeast', country: 'USA', state: 'Louisiana', coords: [-91.65, 32.48], operator: 'Meta', power_2024: null, water_2024: null, capacity_mw: null, status: 'under_construction', construction_start_year: 2024, coords_note: 'approximate', note: 'Broke ground December 2024. 5 GW is planned capacity.', source: 'https://about.fb.com/news/2025/12/metas-richland-parish-data-center-supports-louisiana-economy-875-million-in-contracts/' },
+            { name: 'Port Washington, Wisconsin (Stargate Lighthouse)', region: 'Midwest', country: 'USA', state: 'Wisconsin', coords: [-87.876, 43.387], operator: 'Oracle/Vantage', power_2024: null, water_2024: null, capacity_mw: null, status: 'under_construction', construction_start_year: 2026, coords_note: 'approximate', note: 'Construction began Q1 2026 per Epoch AI.', source: 'https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand' },
+            { name: 'Santa Teresa, New Mexico (Stargate Project Jupiter)', region: 'Southwest', country: 'USA', state: 'New Mexico', coords: [-106.64, 31.855], operator: 'Oracle', power_2024: null, water_2024: null, capacity_mw: null, status: 'under_construction', construction_start_year: 2025, coords_note: 'approximate', note: 'Construction began October 2025. Permit litigation pending.', source: 'https://measuredai.substack.com/p/oracle-stargate-buildout' },
+            { name: 'Shackelford County, Texas (Stargate Frontier)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-99.35, 32.74], operator: 'Oracle/Vantage', power_2024: null, water_2024: null, capacity_mw: null, status: 'under_construction', construction_start_year: 2025, coords_note: 'approximate', note: 'Sources differ on start (Q3 or December 2025). Marker at approximate county center.', source: 'https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand' },
             { name: 'Council Bluffs, Iowa', region: 'Midwest', country: 'USA', state: 'Iowa', coords: [-95.7745, 41.1537], operator: 'Google', power_2024: 3400, water_2024: 1.2, capacity_mw: 500, status: 'existing' },
             { name: 'Moncks Corner, South Carolina', region: 'Southeast', country: 'USA', state: 'SC', coords: [-79.9928, 33.2469], operator: 'Google', power_2024: 4200, water_2024: 1.8, capacity_mw: 650, status: 'existing' },
             { name: 'The Dalles, Oregon', region: 'Pacific NW', country: 'USA', state: 'Oregon', coords: [-121.2193, 45.5724], operator: 'Google', power_2024: 3800, water_2024: 0.8, capacity_mw: 600, status: 'existing' },
@@ -557,7 +570,7 @@
             { name: 'Raleigh, North Carolina (Google)', region: 'Southeast', country: 'USA', state: 'North Carolina', coords: [-78.6382, 35.7796], operator: 'Google', power_2024: 1800, water_2024: 0.7, capacity_mw: 400, status: 'existing' },
             { name: 'Jacksonville, Florida (AWS)', region: 'Southeast', country: 'USA', state: 'Florida', coords: [-81.6557, 30.3322], operator: 'AWS', power_2024: 1600, water_2024: 0.9, capacity_mw: 350, status: 'existing' },
             { name: 'Abilene, Texas (Stargate - Oracle/OpenAI)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-99.8227, 32.4487], operator: 'Oracle/OpenAI', power_2024: 1200, water_2024: 0.5, capacity_mw: 1200, status: 'existing' },
-            { name: 'Milam County, Texas (Stargate - SoftBank/OpenAI)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-96.9456, 30.7975], operator: 'SoftBank/OpenAI', power_2024: 2800, water_2024: 1.2, capacity_mw: 1200, status: 'existing' },
+            { name: 'Milam County, Texas (Stargate - SoftBank/OpenAI)', region: 'Texas', country: 'USA', state: 'Texas', coords: [-96.9456, 30.7975], operator: 'SoftBank/OpenAI', power_2024: null, water_2024: null, capacity_mw: null, status: 'under_construction', construction_start_year: 2025, coords_note: 'approximate', note: 'Broke ground October 2025. Announced capacity 1.2 GW.', source: 'https://measuredai.substack.com/p/stargate-site-by-site-status' },
             { name: 'Saline, Michigan (Stargate - Oracle/OpenAI)', region: 'Midwest', country: 'USA', state: 'Michigan', coords: [-83.4872, 42.1589], operator: 'Oracle/OpenAI', power_2024: 2500, water_2024: 0.8, capacity_mw: 1000, status: 'existing' },
             { name: 'Mount Pleasant, Wisconsin (Fairwater - Microsoft)', region: 'Midwest', country: 'USA', state: 'Wisconsin', coords: [-87.8903, 42.7329], operator: 'Microsoft', power_2024: 1850, water_2024: 0.6, capacity_mw: 400, status: 'existing' },
             { name: 'Lordstown, Ohio (Stargate - SoftBank/OpenAI)', region: 'Midwest', country: 'USA', state: 'Ohio', coords: [-80.9541, 41.3473], operator: 'SoftBank/OpenAI', power_2024: 2200, water_2024: 0.9, capacity_mw: 1500, status: 'existing' },
@@ -604,7 +617,9 @@
         // ═════════════════════════════════════════════════════════════════
         
         let viewMode = 'global'; // 'global' or 'usa'
-        let activeOperators = new Set(['Google', 'AWS', 'Azure', 'Alibaba']);
+        let activeOperators = new Set(['Google', 'AWS', 'Azure', 'Alibaba', 'Other']);
+        const operatorGroup = op => op === 'Microsoft' ? 'Azure'
+            : ['Google', 'AWS', 'Azure', 'Alibaba'].includes(op) ? op : 'Other';
         let showPredictions = true;
         let showClusters = true;
         let currentYear = 2024;
@@ -635,7 +650,9 @@
         
         function getMetricsForYear(year) {
             const facilities = allFacilities.filter(f => {
-                if (!activeOperators.has(f.operator)) return false;
+                if (!activeOperators.has(operatorGroup(f.operator))) return false;
+                if (f.operational_year && year < f.operational_year) return false;
+                if (f.status === 'under_construction' && year < f.construction_start_year) return false;
                 if (!showPredictions && f.status === 'predicted') return false;
                 if (f.status === 'predicted' && year < f.predicted_year) return false;
                 // Filter by view mode: USA vs Global
@@ -649,6 +666,7 @@
             const countries = new Set();
             
             facilities.forEach(f => {
+                if (f.status === 'under_construction') return;
                 countries.add(f.country);
                 
                 const region = viewMode === 'usa' ? (f.state || f.region) : f.region;
@@ -658,7 +676,9 @@
                 
                 let power, water;
                 
-                if (f.status === 'existing') {
+                if (f.status === 'under_construction' || (f.status === 'existing' && f.power_2024 == null)) {
+                    power = 0; water = 0; // no sourced value: excluded from power and water totals
+                } else if (f.status === 'existing') {
                     // Existing facilities grow from 2018-2074 at 7.5% CAGR
                     const yearsSince2018 = Math.max(0, year - 2018);
                     power = f.power_2024 * Math.pow(1.075, (yearsSince2018 - 6) / 1); // 6 years from 2018 to 2024
@@ -689,7 +709,7 @@
             });
             
             return {
-                count: facilities.length,
+                count: facilities.filter(f => f.status !== 'under_construction').length,
                 regions: Object.values(regionMetrics),
                 power_gw: (totalPower / 1000).toFixed(2),
                 water_mgd: totalWater.toFixed(2),
@@ -719,7 +739,9 @@
                 // Calculate power with corrected growth trajectory
                 let power, water;
                 
-                if (f.status === 'existing') {
+                if (f.status === 'under_construction' || (f.status === 'existing' && f.power_2024 == null)) {
+                    power = 0; water = 0; // no sourced value: excluded from power and water totals
+                } else if (f.status === 'existing') {
                     // Existing facilities grow from 2018-2074 at 7.5% CAGR
                     const yearsSince2018 = Math.max(0, year - 2018);
                     power = f.power_2024 * Math.pow(1.075, (yearsSince2018 - 6) / 1); // 6 years to 2024
@@ -760,8 +782,8 @@
                     displayCoords,
                     {
                         radius: radius,
-                        fillColor: operatorColors[f.operator] || '#00ff88',
-                        color: isExisting ? '#00ff88' : '#ff00ff',
+                        fillColor: operatorColors[operatorGroup(f.operator)] || '#00ff88',
+                        color: isExisting ? '#00ff88' : f.status === 'under_construction' ? '#ffd400' : '#ff00ff',
                         weight: isExisting ? 2.5 : 1.5,
                         opacity: isExisting ? 1 : 0.7,
                         fillOpacity: isExisting ? 0.85 : 0.6,
@@ -769,15 +791,17 @@
                     }
                 ).addTo(map);
                 
-                const statusLabel = isExisting ? 'Current' : `Predicted ${f.predicted_year}`;
+                const statusLabel = f.status === 'under_construction' ? `Under construction since ${f.construction_start_year}`
+                    : isExisting ? (f.operational_year ? `Operating since ${f.operational_year}` : 'Current') : `Predicted ${f.predicted_year}`;
                 const popup = `
                     <div style="color: #e0e0e0; font-size: 12px;">
                         <strong>${f.name}</strong> <span style="color: #00ff88; font-size: 10px;">${statusLabel}</span><br>
                         ${f.operator} | ${f.country}<br>
                         <strong>Year ${year}:</strong><br>
-                        Power: ${power.toFixed(0)} GWh<br>
+                        ${f.source ? `${f.note}<br><span style="color: #aaa; font-size: 10px;">Location approximate. Not included in power or water totals.</span><br><a href="${f.source}" target="_blank" rel="noopener" style="color: #00ff88;">Source</a>`
+                        : `Power: ${power.toFixed(0)} GWh<br>
                         Water: ${water.toFixed(2)} MGD<br>
-                        <span style="color: #aaa; font-size: 10px;">Capacity: ${f.capacity_mw} MW</span>
+                        <span style="color: #aaa; font-size: 10px;">Capacity: ${f.capacity_mw} MW</span>`}
                     </div>
                 `;
                 
@@ -873,11 +897,11 @@
             document.getElementById('usaViewBtn').classList.toggle('active', mode === 'usa');
             
             if (mode === 'usa') {
-                document.getElementById('viewModeLabel').textContent = '🇺🇸 USA VIEW — 50 States, 21 Datacenters';
+                document.getElementById('viewModeLabel').textContent = '🇺🇸 USA VIEW';
                 document.getElementById('clusterTitle').textContent = '📊 State Clusters';
                 map.setView([39.8, -98.6], 4);
             } else {
-                document.getElementById('viewModeLabel').textContent = '🌍 GLOBAL VIEW — 45+ Countries';
+                document.getElementById('viewModeLabel').textContent = '🌍 GLOBAL VIEW (non-USA)';
                 document.getElementById('clusterTitle').textContent = '📊 Regional Summary';
                 map.setView([20, 0], 2.5);
             }
